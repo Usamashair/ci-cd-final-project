@@ -1,38 +1,43 @@
-# CI/CD Tools and Practices Final Project Template
+# CI/CD Tools and Practices Final Project
 
-This repository contains the template to be used for the Final Project for the Coursera course **CI/CD Tools and Practices**.
+This repository contains my final project for the Coursera course **CI/CD Tools and Practices**. It demonstrates automated code quality checks and unit testing using GitHub Actions and OpenShift Pipelines (Tekton).
 
-## Usage
+## Project Overview
 
-This repository is to be used as a template to create your own repository in your own GitHub account. No need to Fork it as it has been set up as a Template. This will avoid confusion when making Pull Requests in the future.
+The project implements a Flask-based REST API and automates its validation through two CI workflows:
 
-From the GitHub **Code** page, press the green **Use this template** button to create your own repository from this template.
+- **GitHub Actions:** Runs Flake8 linting and Nose unit tests on pushes and pull requests to `main`.
+- **OpenShift Pipelines (Tekton):** Clones the GitHub repository, cleans the workspace, installs dependencies, and runs unit tests.
 
-Name your repo: `ci-cd-final-project`.
+## Technologies Used
 
-## Setup
+- Python 3.9
+- Flask
+- Flake8
+- Nose
+- Git and GitHub
+- GitHub Actions
+- OpenShift
+- Tekton Pipelines
+- Persistent Volume Claims (PVC)
 
-After entering the lab environment you will need to run the `setup.sh` script in the `./bin` folder to install the prerequisite software.
+## Repository Structure
 
-```bash
-bash bin/setup.sh
-```
-
-Then you must exit the shell and start a new one for the Python virtual environment to be activated.
-
-```bash
-exit
-```
-
-## Tasks
-
-
-## License
-
-Licensed under the Apache License. See [LICENSE](/LICENSE)
-
-## Author
-
-Skills Network
-
-## <h3 align="center"> © IBM Corporation 2023. All rights reserved. <h3/>
+```text
+.
+├── .github/
+│   └── workflows/
+│       └── workflow.yml
+├── .tekton/
+│   ├── tasks.yml
+│   ├── pipeline.yml
+│   ├── pipeline-run.yml
+│   └── pvc.yml
+├── service/
+│   ├── common/
+│   └── routes.py
+├── tests/
+├── requirements.txt
+├── Procfile
+├── Dockerfile
+└── README.md
